@@ -18,8 +18,16 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 z-50 w-full border-b border-white/5 bg-background/85 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-12">
         {/* Logo */}
-        <a href="#home" className="text-xl font-bold tracking-tight">
-          Dulan<span className="text-primary">.</span>
+        <a href="#home" className="flex items-center gap-3">
+          <img
+            src={`${import.meta.env.BASE_URL}images/dulan-logo.png`}
+            alt="Dulan Dhanush personal logo"
+            className="h-10 w-10 rounded-full object-cover"
+          />
+
+          <span className="text-xl font-bold tracking-tight">
+            Dulan<span className="text-primary">.</span>
+          </span>
         </a>
 
         {/* Desktop Navigation */}
