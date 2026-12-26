@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 export default function Hero() {
@@ -34,7 +34,7 @@ export default function Hero() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
 
             <span className="text-xs font-medium tracking-wide text-blue-300">
-              SOFTWARE ENGINEERING STUDENT
+              SOFTWARE ENGINEERING · AI · EMERGING TECHNOLOGY
             </span>
           </div>
 
@@ -107,6 +107,7 @@ export default function Hero() {
             </a>
           </div>
         </motion.div>
+
         {/* Right: Personal Brand Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -125,16 +126,7 @@ export default function Hero() {
               className="block h-auto w-full object-contain"
             />
           </div>
-
-          {/* Floating Label */}
-          <div className="absolute -bottom-5 right-0 rounded-xl border border-border bg-surface px-5 py-3 shadow-xl sm:right-2">
-            <p className="text-xs text-text-muted">Personal Portfolio</p>
-
-            <p className="mt-1 text-sm font-semibold text-white">
-              Dulan Dhanush
-            </p>
-          </div>
-        </motion.div>{" "}
+        </motion.div>
       </div>
 
       {/* Scroll Indicator */}

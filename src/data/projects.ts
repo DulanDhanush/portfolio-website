@@ -5,52 +5,72 @@ export interface Project {
   github: string;
   category: string;
   status: string;
+  liveDemo?: string;
 }
 
 export const projects: Project[] = [
   {
     title: "HumanStyle",
     description:
-      "An AI-writing improvement project focused on identifying common AI-generated writing patterns and helping people produce more natural writing while preserving their original meaning and voice.",
-    technologies: ["AI", "Markdown", "Documentation"],
+      "A platform-independent AI writing skill designed to improve naturalness, clarity, and authenticity in AI-generated content while preserving the original meaning and voice.",
+    technologies: ["JavaScript", "AI", "Markdown"],
     github: "https://github.com/DulanDhanush/HumanStyle",
-    category: "AI & Writing",
+    category: "AI & Emerging Tech",
     status: "Ongoing",
-  },
-  {
-    title: "Smart Agriculture System",
-    description:
-      "A desktop-based agricultural management application developed to explore software-based management of agricultural operations and related data.",
-    technologies: ["Java", "Java Swing", "MySQL", "Maven"],
-    github: "https://github.com/DulanDhanush/Smart_Agriculture_System",
-    category: "Desktop Application",
-    status: "Project",
   },
   {
     title: "MarketScope",
     description:
-      "A software development project focused on exploring practical application development and problem-solving.",
-    technologies: ["Software Development"],
+      "A multi-market analysis dashboard providing information about cryptocurrencies, stocks, forex, and financial news through public APIs.",
+    technologies: ["HTML", "CSS", "JavaScript", "Public APIs"],
     github: "https://github.com/DulanDhanush/MarketScope",
-    category: "Application",
+    category: "Web Development",
     status: "Project",
   },
   {
-    title: "AP-Tec",
+    title: "MERN Tech Blog",
     description:
-      "A project developed as part of my software engineering learning journey, providing practical experience in application development.",
-    technologies: ["Software Development"],
-    github: "https://github.com/DulanDhanush/AP-Tec",
-    category: "Application",
+      "A full-stack blog platform featuring JWT authentication, CRUD operations, and a modern user interface.",
+    technologies: [
+      "MongoDB",
+      "Express.js",
+      "React",
+      "Node.js",
+      "JWT",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    github: "https://github.com/DulanDhanush/mern-tech-blog",
+    category: "Full-Stack Development",
+    status: "Project",
+    liveDemo: "https://dulanblogs.vercel.app",
+  },
+  {
+    title: "Lecture Reminder Bot",
+    description:
+      "An automated lecture reminder bot that uses Google Sheets and Telegram to deliver daily and weekly notifications, with additional on-demand commands.",
+    technologies: ["JavaScript", "Google Sheets", "Telegram"],
+    github: "https://github.com/DulanDhanush/my_schedule_notifier_bot",
+    category: "Automation",
+    status: "Project",
+    liveDemo: "https://t.me/lecture_reminder_26_bot",
+  },
+  {
+    title: "YouTube MP3 Desktop",
+    description:
+      "A desktop application for downloading YouTube audio as MP3, combining a Flet-based frontend with a Dockerized FastAPI backend.",
+    technologies: ["Python", "Flet", "FastAPI", "Docker"],
+    github: "https://github.com/DulanDhanush/yt-mp3-desktop",
+    category: "Desktop & Backend",
     status: "Project",
   },
   {
-    title: "Expense Tracker",
+    title: "Smart Agriculture System",
     description:
-      "A web-based expense tracking project developed to practise building applications with PHP and database integration.",
-    technologies: ["PHP", "MySQL", "HTML", "CSS"],
-    github: "https://github.com/DulanDhanush/expense_tracker",
-    category: "Web Application",
+      "A desktop-based agricultural management application developed using Java, with database integration and reporting functionality.",
+    technologies: ["Java", "Java Swing", "MySQL", "Maven", "JasperReports"],
+    github: "https://github.com/DulanDhanush/Smart_Agriculture_System",
+    category: "Desktop Development",
     status: "Project",
   },
 ];

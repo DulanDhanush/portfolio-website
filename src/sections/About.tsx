@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Code2, Lightbulb, Rocket, GraduationCap } from "lucide-react";
+import { Code2, Lightbulb, Rocket } from "lucide-react";
 
 const principles = [
   {
@@ -16,7 +16,7 @@ const principles = [
   },
   {
     icon: Rocket,
-    title: "Explore What’s Next",
+    title: "Explore What's Next",
     description:
       "I am particularly interested in artificial intelligence, intelligent applications, and emerging technologies that are shaping the future.",
   },
@@ -63,22 +63,22 @@ export default function About() {
           >
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
-                <GraduationCap size={22} />
+                <Code2 size={22} />
               </div>
 
               <div>
                 <p className="text-sm font-semibold text-white">My Journey</p>
                 <p className="text-xs text-text-muted">
-                  Software Engineering · NIBM
+                  Software Engineering · Technology
                 </p>
               </div>
             </div>
 
             <div className="space-y-5 text-base leading-8 text-text-muted">
               <p>
-                I'm a Software Engineering student at NIBM, building my
-                understanding of software development through academic learning,
-                practical projects, and independent exploration.
+                I'm passionate about software engineering, building my
+                understanding of technology through practical projects,
+                experimentation, and continuous learning.
               </p>
 
               <p>
