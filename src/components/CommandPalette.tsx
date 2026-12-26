@@ -45,6 +45,13 @@ const commands = [
     target: "experience",
   },
   {
+    title: "Resume",
+    description: "View my professional CV",
+    category: "Navigation",
+    action: "route",
+    target: "#/resume",
+  },
+  {
     title: "Contact",
     description: "Get in touch with me",
     category: "Navigation",
@@ -73,6 +80,7 @@ function CommandPalette() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const wasOpenRef = useRef(false);
 
   const filteredCommands = useMemo(() => {
     const search = query.toLowerCase().trim();
@@ -106,22 +114,29 @@ function CommandPalette() {
     };
   }, []);
 
-  // Focus the search input when the palette opens
+  // Reset the search when the palette opens and focus the input
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !wasOpenRef.current) {
       setQuery("");
       setActiveIndex(0);
 
-      setTimeout(() => {
+      const timeout = window.setTimeout(() => {
         inputRef.current?.focus();
       }, 50);
+
+      wasOpenRef.current = true;
+
+      return () => window.clearTimeout(timeout);
     }
+
+    wasOpenRef.current = isOpen;
   }, [isOpen]);
 
   // Keep the active selection within the filtered results
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
+  const safeActiveIndex =
+    filteredCommands.length === 0
+      ? 0
+      : Math.min(activeIndex, filteredCommands.length - 1);
 
   const executeCommand = (command: (typeof commands)[number]) => {
     if (command.action === "scroll") {
@@ -132,6 +147,10 @@ function CommandPalette() {
 
     if (command.action === "external") {
       window.open(command.target, "_blank", "noopener,noreferrer");
+    }
+
+    if (command.action === "route") {
+      window.location.hash = command.target;
     }
 
     setIsOpen(false);
@@ -156,7 +175,7 @@ function CommandPalette() {
 
     if (event.key === "Enter" && filteredCommands.length > 0) {
       event.preventDefault();
-      executeCommand(filteredCommands[activeIndex]);
+      executeCommand(filteredCommands[safeActiveIndex]);
     }
   };
 
@@ -201,7 +220,10 @@ function CommandPalette() {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setActiveIndex(0);
+                }}
                 onKeyDown={handleKeyDown}
                 placeholder="Search sections or actions..."
                 aria-label="Search commands"
@@ -226,8 +248,9 @@ function CommandPalette() {
                       key={command.title}
                       onClick={() => executeCommand(command)}
                       onMouseEnter={() => setActiveIndex(index)}
+                      aria-selected={safeActiveIndex === index}
                       className={`flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition ${
-                        activeIndex === index
+                        safeActiveIndex === index
                           ? "bg-primary/15 text-white"
                           : "text-text-muted hover:bg-white/5 hover:text-white"
                       }`}

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -16,7 +16,22 @@ import Contact from "./sections/Contact";
 const CVViewer = lazy(() => import("./sections/CVViewer"));
 
 function App() {
-  const isResumePage = window.location.hash === "#/resume";
+  const [isResumePage, setIsResumePage] = useState(
+    () => window.location.hash === "#/resume",
+  );
+
+  // Listen for URL hash changes.
+  useEffect(() => {
+    const handleHashChange = () => {
+      setIsResumePage(window.location.hash === "#/resume");
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, []);
 
   if (isResumePage) {
     return (
